@@ -30,6 +30,9 @@ It is engineered the way a race team engineers a car: every element has a purpos
 
 The objective is simple: to understand not only what he achieved, but **what made him capable of it.**
 
+<p align="center">
+  <img src="invictus/max.png" alt="Max Verstappen" width="100%">
+</p>
 Researched, engineered and designed by **G Hari Charan**.
 
 ---
