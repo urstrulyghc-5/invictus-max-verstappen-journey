@@ -570,22 +570,26 @@ async function start() {
   await engineReady?.catch(() => {}); if (!A.audioReady()) {} ;
   await (A.loadEngine('assets/audio/engine.mp3'));
   $('#gate').classList.add('gone'); countVisit(); resetState(); tl.pause(0);
-  await earCard();
+  { const e = $('#ear'); if (e) await new Promise(r => gsap.to(e, { opacity: 0, duration: 0.6, onComplete: () => { e.style.display = 'none'; r(); } })); }
   if (visits() > 1) { await prologue(true); window.enterSite?.(true); return; }
   await prologue(false); $('#ui').classList.add('on'); tl.restart(); tl.seek(3.1, true); // the cold open replaces the film's own first line
 }
 // The trailer starts the moment the page opens. Browsers only allow sound after the visitor's first touch,
 // so the first tap, click, key or scroll anywhere brings the sound in.
-let started = false; const go = () => { if (started) return; started = true; $('#gate').classList.add('out'); A.initAudio(); setTimeout(start, 250); };
-const unlock = () => { A.initAudio(); if (A.audioRunning()) { $('#sndTap')?.classList.add('gone'); ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(ev => removeEventListener(ev, unlock, true)); } };
-['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(ev => addEventListener(ev, unlock, true));
-$('#sndTap')?.addEventListener('click', unlock);
-if (!new URLSearchParams(location.search).has('nostart')) setTimeout(go, 300);
+// The site opens on the sound card. One tap anywhere starts the trailer with the sound already on (browsers need that one touch).
+let started = false; const go = () => { if (started) return; started = true; $('#gate').classList.add('out'); A.initAudio(); $('#ear')?.classList.add('go'); $('#sndTap')?.classList.remove('gone'); setTimeout(start, 120); };
+const sndLabel = () => { const t = $('#sndTxt'); if (t) t.textContent = A.isMuted() ? 'SOUND OFF' : 'SOUND ON'; const m = $('#mute'); if (m) m.textContent = A.isMuted() ? 'SOUND OFF' : 'SOUND ON'; };
+$('#sndTap')?.addEventListener('click', e => { e.stopPropagation(); A.initAudio(); A.setMuted(!A.isMuted()); sndLabel(); });
+if (!new URLSearchParams(location.search).has('nostart')) {
+  const e = $('#ear'); if (e) { e.style.display = 'flex'; gsap.fromTo(e.children, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.15 }); }
+  const first = ev => { if (ev.target.closest?.('#sndTap')) return; ['pointerdown', 'keydown', 'touchstart'].forEach(n => removeEventListener(n, first, true)); go(); };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(n => addEventListener(n, first, true));
+}
 $('#skipStory').addEventListener('click', () => { A.initAudio(); A.loadEngine('assets/audio/engine.mp3'); window.enterSite?.(false); });
 $('#skip').addEventListener('click', () => { tl.pause(); runSnd?.stop?.(0.1); droneStop?.(); rainStop?.(); fx.rain(false); showEnd(); });
 $('#fs').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen?.(); else goFull(); });
 document.addEventListener('fullscreenchange', () => { $('#fs').textContent = document.fullscreenElement ? 'EXIT FULL SCREEN' : 'FULL SCREEN'; setTimeout(layout, 150); });
-$('#mute').addEventListener('click', e => { A.setMuted(!A.isMuted()); e.target.textContent = A.isMuted() ? 'SOUND OFF' : 'SOUND ON'; });
+$('#mute').addEventListener('click', () => { A.setMuted(!A.isMuted()); sndLabel(); });
 $('#replay').addEventListener('click', () => { const e = $('#end'); e.classList.remove('on'); gsap.to(e, { opacity: 0, duration: 0.4 }); $('#ui').classList.add('on'); resetState(); tl.restart(); });
 
 setupEngine();

@@ -88,14 +88,14 @@ export function prologue(short) {
     if (short) return returning(tl);
     let t = 0.4; [0.4, 1.4, 2.4, 3.4, 4.4, 5.4].forEach(x => beat(tl, x, 0.8));
     // COLD OPEN: Interlagos 2016, drawn from the real track. The timing board counts his real climb, P14 to P3.
-    t = shot(tl, t + 0.3, 'cin_visor', ['Everyone saw the results.', 'No one saw the rain.'], 4.4) - 0.35; tl.fromTo('#prCold', { opacity: 0 }, { opacity: 1, duration: 0.5 }, t).fromTo('#prCold', { scale: 1.05, rotateX: 14, rotate: -3 }, { scale: 1, rotateX: 0, rotate: 0, duration: 7.5, ease: 'none' }, t)
+    t = shot(tl, t + 0.3, 'cin_visor', ['Everyone saw the results.', 'No one saw the rain.'], 4.4, undefined, undefined, '28% 50%') - 0.35; tl.fromTo('#prCold', { opacity: 0 }, { opacity: 1, duration: 0.5 }, t).fromTo('#prCold', { scale: 1.05, rotateX: 14, rotate: -3 }, { scale: 1, rotateX: 0, rotate: 0, duration: 7.5, ease: 'none' }, t)
       .call(() => { const st = A.rain?.(0.07); setTimeout(() => st?.(), 8000); A.swell?.(1.2, 0.1); }, null, t)
       .to('#prTrk .line', { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, t).fromTo('#prTrk .glow', { opacity: 0 }, { opacity: 1, duration: 1.6 }, t)
       .fromTo('#prCold .pr-board', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, t + 1.2);
     const tr0 = t + 1.8; let eng = null; tl.call(() => { stopPulse = A.ostinato?.(6.4, 200, 460, 0.07, 2); eng = A.liveEngine?.(0.5); eng?.set(9000, 0.6); }, null, tr0);
     const carRun = { u: 0 }; tl.to(carRun, { u: 4.2, duration: 7.4, ease: 'power1.in', onUpdate: () => { const pth = $('#prTrk .line'), L = +$('#prTrk').dataset.len || 0; if (!L) return; const q = pth.getPointAtLength((carRun.u % 1) * L); $('#prTrk .car').setAttribute('cx', q.x); $('#prTrk .car').setAttribute('cy', q.y); } }, tr0);
     const TT = []; let q = tr0 + 1.0; RUN.forEach((r, i) => { TT.push(q); q += i < 9 ? 0.4 - i * 0.02 : 0; if (i === 9) q += 0.5; if (i === 10) q += 1.5; }); // a held breath on P14, the climb quickening, slow motion at P4, then the snap to P3
-    tl.call(() => A.lubdub?.(0.55, 0.26), null, tr0 + 0.2); cap(tl, tr0 + 0.1, 'Fourteenth. Sixteen laps left.', 1.6); cap(tl, TT[11] + 0.25, 'The world noticed.', 0.95);
+    tl.call(() => A.lubdub?.(0.55, 0.26), null, tr0 + 0.2); cap(tl, tr0 + 0.1, 'Fourteenth. Sixteen laps left.', 1.6, true); cap(tl, TT[11] + 0.25, 'The world noticed.', 0.95, true);
     tl.call(() => { stopPulse?.(); eng?.set(5200, 0.35); A.whoosh?.(1.2, false, 0.2); A.lubdub?.(0.6, 0.3); }, null, TT[10] - 0.05).to('#prCold', { scale: 1.1, duration: 1.45, ease: 'sine.inOut' }, TT[10]).to('#prTrk .car', { attr: { r: 26 }, duration: 1.4, ease: 'sine.inOut' }, TT[10])
       .call(() => { eng?.set(11800, 1); A.impact?.(0.6); A.zoopReal?.(0.8, 1.1, 1); }, null, TT[11]).to('#prCold', { scale: 1, duration: 0.18, ease: 'power4.out' }, TT[11]).to('#prTrk .car', { attr: { r: 16 }, duration: 0.2 }, TT[11]);
     RUN.forEach(([lap, pos], i) => { const tt = TT[i]; tl.call(() => { $('#prLap').textContent = lap; $('#prPos').textContent = 'P' + pos; $('#prLeft').textContent = (71 - lap) + ' LAPS LEFT'; if (i) { A.hit(0.32 + i * 0.03); A.tick?.(0.2, true); eng?.set(8200, 0.3); setTimeout(() => eng?.set(9800 + i * 180, 0.95), 110); if (i % 4 === 2) A.zoopReal?.(0.55, 1.0, i % 2 ? 1 : -1); } }, null, tt).fromTo('#prPos', { scale: 1.35, color: i === RUN.length - 1 ? '#ffd479' : '#ffffff' }, { scale: 1, duration: 0.25, ease: 'power3.out' }, tt); });
@@ -111,7 +111,7 @@ export function prologue(short) {
     tl.call(() => { A.impact?.(0.6); A.whoosh?.(1.4, false, 0.12); }, null, t).set('#prNl', { opacity: 1 }, t).fromTo('#prNl', { rotate: -2.5, scale: 1.06 }, { rotate: 0, scale: 1, duration: 0.5, ease: 'power3.out' }, t)
       .fromTo('#prNl b', { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: 'power4.in' }, t + 0.05).to('#prNl', { opacity: 0, duration: 0.5 }, t + 2.0); t += 2.6;
     let fp = null; tl.call(() => { fp = A.ostinato?.(6.6, 150, 300, 0.06, 1); A.lubdub?.(0.6, 0.3); }, null, t - 0.4);
-    t = shot(tl, t - 0.4, 'cin_father', ['Before the trophies, there was a stopwatch.', 'Cold mornings. Wet tracks. No excuses.', 'Few saw what made him.'], 6.4, { scale: 1.12, xPercent: 2 }, { scale: 1, xPercent: -2 }); tl.call(() => fp?.(), null, t);
+    t = shot(tl, t - 0.4, 'cin_father', ['Before the trophies, there was a stopwatch.', 'Cold mornings. Wet tracks. No excuses.', 'Few saw what made him.'], 6.4, { scale: 1.12, xPercent: 2 }, { scale: 1, xPercent: -2 }, '42% 50%'); tl.call(() => fp?.(), null, t);
     // THE NAME, slow pull-out: sparks fly in from every direction and each one becomes a letter
     // a racing line of light crosses the dark first, then the name is struck out of it
     tl.set('#prLight', { opacity: 1 }, t).fromTo('#prLight', { xPercent: -120, scaleX: 0.3 }, { xPercent: 120, scaleX: 1, duration: 0.7, ease: 'power3.inOut' }, t).set('#prLight', { opacity: 0 }, t + 0.72)
@@ -154,14 +154,14 @@ export function epilogue(stage) {
 // 3. the last lap: the V6 at full roar under the sparks
 function lastLap(tl, t) {
   let e = null; tl.call(() => { e = A.liveEngine?.(0.6); e?.set(11000, 1); A.zoopReal?.(0.9, 1.3, 1); A.impact?.(0.6); }, null, t);
-  const end = shot(tl, t, 'cin_lastlap', ['Then he stopped asking for permission.'], 3.2, { scale: 1.25, xPercent: 6 }, { scale: 1.02, xPercent: 0 });
+  const end = shot(tl, t, 'cin_lastlap', ['Then he stopped asking for permission.'], 3.2, { scale: 1.25, xPercent: 6 }, { scale: 1.02, xPercent: 0 }, '32% 50%');
   tl.call(() => { e?.set(12000, 1); }, null, t + 1.6).call(() => { e?.stop(); e = null; }, null, end); return end - 0.1;
 }
 // One quiet line in the dark, then silence
 // a full-frame cinematic shot with its lines, a slow push-in; returns its end so the next shot can overlap it
-function shot(tl, t, img, lines, dur, from = { scale: 1.16, xPercent: 0 }, to = { scale: 1, xPercent: 0 }) {
+function shot(tl, t, img, lines, dur, from = { scale: 1.16, xPercent: 0 }, to = { scale: 1, xPercent: 0 }, pos = '50% 50%') {
   const id = 'ps_' + img; let el = document.getElementById(id);
-  if (!el) { el = document.createElement('div'); el.id = id; el.className = 'pr-shot'; el.innerHTML = `<img src="assets/img/${img}.webp" alt=""><div class="ps-cap">${lines.map(l => `<span>${l}</span>`).join('')}</div>`; $('#prBeat').before(el); }
+  if (!el) { el = document.createElement('div'); el.id = id; el.className = 'pr-shot'; el.innerHTML = `<img src="assets/img/${img}.webp" alt="" style="object-position:${pos}"><div class="ps-cap">${lines.map(l => `<span>${l}</span>`).join('')}</div>`; $('#prBeat').before(el); }
   const S = [...el.querySelectorAll('.ps-cap span')], I = el.querySelector('img');
   gsap.set(el, { opacity: 0 }); tl.set(S, { opacity: 0 }, 0).set(el, { opacity: 0 }, 0).fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.5 }, t).fromTo(I, from, { ...to, duration: dur + 0.5, ease: 'none' }, t);
   const n = S.length, g = (dur - 0.6) / n;
@@ -170,7 +170,7 @@ function shot(tl, t, img, lines, dur, from = { scale: 1.16, xPercent: 0 }, to = 
   tl.to(el, { opacity: 0, duration: 0.45 }, t + dur); return t + dur;
 }
 // a caption over whatever is playing
-function cap(tl, t, text, dur) { tl.call(() => { $('#prCap').textContent = text; }, null, t - 0.01).fromTo('#prCap', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, t).to('#prCap', { opacity: 0, duration: 0.3 }, t + dur); }
+function cap(tl, t, text, dur, side = false) { tl.call(() => { $('#prCap').textContent = text; $('#prCap').classList.toggle('side', side); }, null, t - 0.01).fromTo('#prCap', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, t).to('#prCap', { opacity: 0, duration: 0.3 }, t + dur); }
 // a single line of text in the dark, like a trailer title card
 function card(tl, t, words, hold = 1.6, gap = 0.5) {
   tl.call(() => { $('#prBeat').innerHTML = words.map(w => `<span>${w}</span>`).join(''); }, null, t - 0.01).set('#prBeat', { opacity: 1 }, t)
@@ -182,8 +182,8 @@ function quiet(tl, t) {
   tl.call(() => { A.hushAll?.(0.4); A.lubdub?.(0.5, 0.3); }, null, t).set('#prLine', { opacity: 1 }, t)
     .fromTo('#prLine span:nth-child(1)', { opacity: 0, y: 14, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power2.out' }, t + 0.2)
     .fromTo('#prLine span:nth-child(2)', { opacity: 0, y: 14, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power2.out' }, t + 1.4)
-    .call(() => A.lubdub?.(0.6, 0.28), null, t + 1.5).to('#prLine', { opacity: 0, duration: 0.6 }, t + 3.0);
-  return t + 3.7;
+    .call(() => A.lubdub?.(0.6, 0.28), null, t + 1.5).to('#prLine', { opacity: 0, duration: 0.5 }, t + 3.0);
+  return t + 3.25;
 }
 // What is inside: split-second glimpses of the chapters, like memories, quickening under the strings. Round shapes are matched cut to cut.
 function montage(tl, t) {
@@ -251,7 +251,7 @@ function title(tl, t, short) {
   let te = card(tl, ts + 0.35, ['Four titles.', 'One mindset.'], 1.1, 0.5) - 0.2;
   tl.set('#prEar2', { opacity: 1 }, te).fromTo('#prEar2 b', { opacity: 0, letterSpacing: '0.3em' }, { opacity: 1, letterSpacing: '0.06em', duration: 0.7, ease: 'power2.out' }, te)
     .fromTo('#prEar2 span', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, te + 0.5).call(() => A.swell?.(1.2, 0.1), null, te).to('#prEar2', { opacity: 0, duration: 0.4 }, te + 2.3);
-  const end = signature(tl, te + 2.5);
+  const end = signature(tl, te + 2.8);
   tl.to('#pro', { opacity: 0, duration: 0.8 }, end).call(() => { $('#pro').className = ''; }, null, end + 0.85);
 }
 // returning visitors: one moment of his career (different every visit), the countdown, the blast, the title (about 20 s)

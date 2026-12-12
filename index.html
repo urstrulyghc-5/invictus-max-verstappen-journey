@@ -24,7 +24,7 @@
 </head>
 <body>
 
-<div class="ear" id="ear"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 38v-6a18 18 0 0 1 36 0v6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><rect x="9" y="36" width="11" height="17" rx="4" fill="currentColor"/><rect x="44" y="36" width="11" height="17" rx="4" fill="currentColor"/></svg><b>ENGINEERED FOR SOUND</b><span>Plug in your earphones for the full INVICTUS experience.</span></div><button class="snd-tap" id="sndTap" aria-label="Turn the sound on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>SOUND</span></button>
+<div class="ear" id="ear"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 38v-6a18 18 0 0 1 36 0v6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><rect x="9" y="36" width="11" height="17" rx="4" fill="currentColor"/><rect x="44" y="36" width="11" height="17" rx="4" fill="currentColor"/></svg><b>ENGINEERED FOR SOUND</b><span>Plug in your earphones for the full INVICTUS experience.</span><em class="ear-tap">TAP ANYWHERE TO ENTER</em></div><button class="snd-tap gone" id="sndTap" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="sndTxt">SOUND ON</span></button>
 <div id="gate" role="button" tabindex="0" aria-label="Begin">
   <div class="gate-in">
     <div class="gate-light" id="go" hidden><i></i></div>
@@ -155,7 +155,7 @@
 <canvas id="grain" width="200" height="112"></canvas>
 <div class="flash" id="flash"></div>
 <div class="flare" id="flare"></div>
-<div class="ui" id="ui"><button id="fs">FULL SCREEN</button><button id="mute">SOUND ON</button><button id="skip">SKIP</button></div>
+<div class="ui" id="ui"><button id="fs">FULL SCREEN</button><button id="mute">SOUND ON</button><button id="skip" hidden>SKIP</button></div>
 
 <div id="end">
   <div>
