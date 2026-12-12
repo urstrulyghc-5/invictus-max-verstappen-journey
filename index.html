@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INVICTUS | The Max Verstappen Journey</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="INVICTUS: an interactive journey through the career of Max Verstappen. 25 chapters, real telemetry, 76 wins on a 3D globe, Driver Intelligence 360. Researched, engineered and designed by G Hari Charan.">
+<link rel="icon" type="image/svg+xml" href="assets/icon/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INVICTUS | The Max Verstappen Journey">
+<meta property="og:description" content="Told in data. Felt in motion. 25 chapters, real telemetry, 76 wins on a 3D globe. An independent tribute, researched, engineered and designed by G Hari Charan.">
+<meta property="og:image" content="assets/icon/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/entrance.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+
+<div class="ear" id="ear"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 38v-6a18 18 0 0 1 36 0v6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><rect x="9" y="36" width="11" height="17" rx="4" fill="currentColor"/><rect x="44" y="36" width="11" height="17" rx="4" fill="currentColor"/></svg><b>ENGINEERED FOR SOUND</b><span>Plug in your earphones for the full INVICTUS experience.</span></div><button class="snd-tap" id="sndTap" aria-label="Turn the sound on"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>SOUND</span></button>
+<div id="gate" role="button" tabindex="0" aria-label="Begin">
+  <div class="gate-in">
+    <div class="gate-light" id="go" hidden><i></i></div>
+    <svg class="gate-ear" viewBox="0 0 48 48" aria-label="Best with earphones" role="img"><path d="M10 28v-4a14 14 0 0 1 28 0v4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="7" y="27" width="8" height="13" rx="3" fill="currentColor"/><rect x="33" y="27" width="8" height="13" rx="3" fill="currentColor"/></svg>
+    <div class="gate-hint" id="gateHint" hidden></div>
+    <button class="gate-skip" id="skipStory" hidden></button>
+  </div>
+</div>
+
+<div id="ent">
+  <div class="stage" id="stage">
+
+    <div class="layer engbg" id="engBg"></div>
+    <div class="layer opener" id="opener"><div class="beam" id="beam"></div><div class="op-t" id="opT">EVERY LEGEND BEGINS IN THE DARK</div></div>
+    <svg class="layer grid" id="grid" viewBox="0 0 1600 900" preserveAspectRatio="none"></svg>
+
+    <div class="layer f1" id="f1">
+      <img class="f1-left" id="f1L" src="assets/img/f1mark.webp" alt="">
+      <img class="f1-right" id="f1R" src="assets/img/f1mark.webp" alt="">
+      <div class="sweep" id="f1Sweep" style="--m:url(../assets/img/f1mark.webp)"></div>
+      <div class="streaks" id="streaks"></div>
+      <span class="tm" id="tm">&trade;</span>
+    </div>
+
+    <canvas id="eng"></canvas>
+    <div class="labels" id="labels"></div>
+    <div class="cmp" id="cmp">SOFT</div><div class="cmp-info" id="cmpInfo"></div><div class="sw-ins" id="swIns"><div class="sw-box"><img src="assets/img/show_sw.webp" alt=""><div class="sw-leds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b class="sw-gear" id="swGear">6</b><b class="sw-rpm" id="swRpm">10,200</b><b class="sw-kmh" id="swKmh">212</b><b class="sw-msg">FULL THROTTLE | UPSHIFT</b><i class="sw-thr"><i></i></i></div><small>THE STEERING WHEEL</small></div><div class="fcut" id="fcut"><img alt=""></div>
+
+    <div class="layer car" id="car">
+      <img id="chReal" class="hide" src="assets/img/sc_chassis.webp" alt="">
+      <img id="chBp" class="bp wipe hide" src="assets/img/bp_chassis.webp" alt="">
+      <div class="cam" id="carCam">
+        <img id="carReal" class="hide" src="assets/img/car_2021.webp" alt="">
+        <img id="carBp" class="bp wipe hide" src="assets/img/bp_2021.webp" alt="">
+        <div class="rim" id="rim"></div>
+      </div>
+      <div class="carcap" id="carcap"><b>RB16B</b>2021 | HONDA | 33</div>
+    </div>
+
+    <div class="layer tyres" id="tyres">
+      <img class="tyres-bg" src="assets/img/sc_tyres.webp" alt="">
+      <div class="tyre-cap" id="tyreCap">COMPOUNDS | SELECT</div>
+    </div>
+
+    <div class="speed" id="speed"></div>
+
+    <div class="layer pass" id="pass">
+      <img id="passCar" src="assets/img/cut_2021.webp" alt="">
+      <canvas id="flag"></canvas>
+    </div>
+
+    <div id="story"></div>
+
+    <div class="layer doubt" id="doubt">
+      <div class="doubt-k">2016 TO 2018 | WHAT THEY SAID</div>
+      <div class="doubt-l" data-i="0">TOO AGGRESSIVE.</div>
+      <div class="doubt-l" data-i="1">TOO YOUNG.</div>
+      <div class="doubt-l" data-i="2">TOO MANY CRASHES.</div>
+    </div>
+
+    <div class="layer charge" id="charge">
+      <img id="chargeCar" src="assets/img/cut_2026.webp" alt="">
+      <div class="charge-tx" id="chargeTx"><div class="h">5 WINS IN THE LAST 8</div><div class="s">2026 | RUNNER-UP TO ANTONELLI | 341 POINTS</div></div>
+    </div>
+
+    <div class="layer inside" id="inside">
+      <div class="in-k">INSIDE INVICTUS</div>
+      <div class="in-row" id="inR1"></div>
+      <div class="in-row rev" id="inR2"></div>
+      <div class="in-row" id="inR3"></div>
+      <div class="in-count" id="inCount">
+        <span><b>13 CARS</b><i>Every car he raced in F1, 2015 to 2026. Two in 2016, Toro Rosso then Red Bull.</i></span>
+        <span><b>12 HELMETS</b><i>The special editions from his defining races.</i></span>
+        <span><b>12 SUITS</b><i>From his debut at 17 to the 2026 specials, plus 3 karting kits.</i></span>
+        <span><b>76 WINS</b><i>Every Grand Prix victory, on one world map.</i></span>
+        <span><b>26 CHAPTERS</b><i>One journey, chapter by chapter.</i></span>
+      </div>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="loader-row"><span id="ldTxt">LOADING POWER UNIT</span><b id="ldPct">0%</b></div>
+      <div class="bar"><i id="ldBar"></i></div>
+      <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="hud" id="hud">
+      <div class="hud-top"><div class="leds" id="leds"></div><span class="drs" id="hDrs">DRS</span></div>
+      <div class="hud-row">
+        <div class="hud-cell"><span class="hud-k">RPM</span><b id="hRpm">0</b></div>
+        <div class="hud-gear"><b id="hGear">N</b><span class="hud-k">GEAR</span></div>
+        <div class="hud-cell"><span class="hud-k">KM/H</span><b id="hSpd">0</b></div>
+      </div>
+      <div class="ers"><span class="hud-k">ERS</span><div class="ers-bar"><i id="ersBar"></i></div><span class="hud-k" id="hDelta">DELTA -0.000</span></div>
+      <svg class="hud-arc" viewBox="0 0 400 60"><path class="arc-bg" d="M10 55 Q200 -25 390 55"/><path class="arc-fg" id="arcFg" d="M10 55 Q200 -25 390 55"/></svg>
+    </div>
+
+    <div class="lights" id="lights"><div class="lightsfloor" id="lfloor"></div></div>
+
+    <div class="titles" id="titles">
+      <img class="champ-bg" id="champBg" src="assets/img/cover.webp" alt="">
+      <img class="champ" id="champ" src="assets/img/cover.webp" alt="">
+      <div class="champ-shade"></div>
+      <div class="numeral" id="numeral">33</div>
+      <div class="namebox" id="namebox">
+        <div class="name" id="name"></div>
+        <div class="forged" id="forged">INVICTUS</div>
+      </div>
+    </div>
+
+    <div class="credit" id="credit">
+      <div>
+        <div class="pre" id="creditPre">RESEARCHED, ENGINEERED AND DESIGNED BY</div>
+        <div class="who" id="creditWho"></div>
+      </div>
+    </div>
+
+    <div class="leak" id="leak"></div>
+    <div class="whip" id="whip"></div>
+    <div class="tint-s" id="tintS"></div>
+    <div class="tint-h" id="tintH"></div>
+    <div class="grade" id="grade"></div>
+    <div class="vignette"></div>
+    <div class="lb top" id="lbT"></div><div class="lb bot" id="lbB"></div>
+  </div>
+</div>
+
+<canvas id="fx"></canvas>
+<canvas id="grain" width="200" height="112"></canvas>
+<div class="flash" id="flash"></div>
+<div class="flare" id="flare"></div>
+<div class="ui" id="ui"><button id="fs">FULL SCREEN</button><button id="mute">SOUND ON</button><button id="skip">SKIP</button></div>
+
+<div id="end">
+  <div>
+    <h2>INVICTUS</h2>
+    <p>The Max Verstappen Story</p>
+    <div class="row"><button class="pri" id="replay">WATCH AGAIN</button></div>
+    <small>THE CHAPTERS ARE IN PRODUCTION</small>
+  </div>
+</div>
+
+
+<div id="site">
+  <header class="nav">
+    <a class="brand" href="#home">IN<span>V</span>ICTUS</a>
+    <div class="nav-r"><button class="nb" id="sndBtn">SOUND ON</button><button class="nb" id="filmBtn">REPLAY OPENING</button><button class="nb pri" id="menuBtn">CHAPTERS</button></div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Chapters"><button class="tab-arr" id="tabL" aria-label="Scroll tabs left">&#8249;</button><div class="tab-row" id="tabRow"></div><button class="tab-arr" id="tabR" aria-label="Scroll tabs right">&#8250;</button></nav>
+  <div class="rail" id="rail"><b id="railN">01</b><i></i><small id="railT">Home</small></div>
+  <div class="site-vig"></div>
+  <div class="site-grade" id="siteGrade"></div>
+
+  <section class="sec" id="home" data-grade="home">
+    <div class="home-bg"></div>
+    <img class="home-portrait" src="assets/img/cover.webp" alt="Max Verstappen, four-time Formula 1 World Champion">
+    <div class="num-badge"><b>3</b><span>RACE NUMBER | 2026 onward</span></div>
+    <div class="home-copy">
+      <div class="kick" id="homeKick">INVICTUS | THE MAX VERSTAPPEN JOURNEY</div>
+      <h1 class="home-title"><span class="ln"><span>MAX</span></span><span class="ln"><span>VERSTAPPEN</span></span></h1>
+      <p class="home-sub">Four-time Formula 1 World Champion. Seventy-six Grand Prix wins. Shaped in the cold, the rain and the doubt. Never conquered.</p>
+      <div class="home-cta"><button class="nb pri" id="heroBegin">BEGIN THE STORY</button><button class="nb" id="heroFilm">REPLAY THE OPENING</button></div>
+    </div>
+    <div class="cue">SCROLL<i></i></div>
+  </section>
+
+  <section class="sec about" id="about" data-grade="career">
+    <div class="wrap">
+      <div class="kick" data-r="rise">WHAT IS INVICTUS</div>
+      <h2 class="h2" data-r="mask">Formula 1, endurance racing<br>and everything in between.</h2>
+      <p class="lead" data-r="rise">INVICTUS tells the story of Max Verstappen, from karting in the rain at four to four world titles and the 2026 comeback, as one interactive journey you move through chapter by chapter. Every fact is researched and verified.</p>
+      <div class="how">
+        <div class="how-c" data-r="rise"><span class="how-n">01</span><b>Watch</b><p>A 73 second opening sequence. Press REPLAY OPENING at the top any time to see it again.</p></div>
+        <div class="how-c" data-r="rise"><span class="how-n">02</span><b>Explore</b><p>26 chapters: every car, his special helmets and suits, every season, every win on a map.</p></div>
+        <div class="how-c" data-r="rise"><span class="how-n">03</span><b>Understand</b><p>Data you can click, comparisons with the greatest drivers, and a glossary for beginners to experts.</p></div>
+      </div>
+      <div class="guide" data-r="rise"><b>How to move around:</b> use the chapter tabs at the top, the CHAPTERS button for the full list, or simply scroll. Click any season below to open it.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="career" data-grade="career">
+    <div class="wrap">
+      <div class="kick" data-r="rise">THE CAREER IN NUMBERS</div>
+      <h2 class="h2" data-r="mask">Twelve seasons.<br>One heartbeat.</h2>
+      <p class="lead" data-r="rise">Every number here is verified. Each bar below is one season, its height the wins. Gold means a world title.</p>
+      <div class="stats" id="stats"></div>
+      <div class="beat-h" data-r="rise"><h3 id="beatTitle">Wins by season</h3><div class="legend"><span><i style="background:#d4a64a"></i>World Champion</span><span><i style="background:#c8102e"></i>Other seasons</span></div></div>
+      <div class="ctrl" data-r="rise">
+        <div class="seg" id="metricSeg" role="tablist" aria-label="Measure"></div>
+        <div class="ctrl-r"><div class="seg" id="viewSeg" role="tablist" aria-label="View"><button class="on" data-v="bars">Bars</button><button data-v="heat">Heat map</button></div><button class="nb" id="replayBtn">REPLAY</button></div>
+      </div>
+      <div class="beat" id="beat"></div>
+      <div class="heat" id="heat" hidden></div>
+      <div class="season-card" id="seasonCard"></div>
+      <p class="asof" id="asof"></p>
+    </div>
+  </section>
+
+  <main id="screens"></main>
+  <div id="acts" hidden></div>
+
+  <section class="sec" id="index" data-grade="index">
+    <div class="wrap">
+      <div class="kick" data-r="rise">THE STORY</div>
+      <h2 class="h2" data-r="mask">26 chapters.<br>Choose where to begin.</h2>
+      <div class="beat-h"><p class="lead" data-r="rise">From karting in the rain to the comeback of all comebacks. New chapters open as they are finished.</p><div class="strip-nav"><button class="nb" id="stripPrev" aria-label="Previous chapters">PREVIOUS</button><button class="nb" id="stripNext" aria-label="Next chapters">NEXT</button></div></div>
+    </div>
+    <div class="strip" id="strip" tabindex="0"></div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="who"><b class="tdfm">TOLD IN DATA. FELT IN MOTION.</b>Researched, engineered and designed by G Hari Charan &nbsp; <a class="foot-li" href="https://www.linkedin.com/in/gharicharan/" target="_blank" rel="noopener" aria-label="G Hari Charan on LinkedIn"><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="8" fill="#0A66C2"/><path fill="#fff" d="M62 62H51.3V43.8c0-5-1.9-7.8-5.9-7.8-4.3 0-6.6 2.9-6.6 7.8V62H28.6V27.3h10.3V32s3.1-5.7 10.4-5.7S62 30.8 62 40.6V62ZM16.4 22.8c-3.5 0-6.4-2.9-6.4-6.4S12.9 10 16.4 10s6.4 2.9 6.4 6.4-2.9 6.4-6.4 6.4ZM11.1 62h10.7V27.3H11.1V62Z"/></svg>LinkedIn</a></div>
+      <p>An independent, non-commercial tribute made for education and appreciation of the sport. Formula 1, team names, logos and liveries belong to their owners and are used for identification and commentary. Full sources and notice in chapter 25.</p>
+    </div>
+  </footer>
+</div>
+
+<div id="menu" role="dialog" aria-label="Chapters"><button class="nb menu-x" id="menuX">CLOSE</button><div class="menu-in"><div class="kick">ALL CHAPTERS</div><h2 class="h2">The story of INVICTUS</h2><div class="menu-grid" id="menuGrid"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="wipe" id="wipe"></div><div class="ch-card" id="chCard"><small>CHAPTER <b id="chN">01</b></small><h2 id="chT">Home</h2><i></i></div>
+
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/entrance.js"></script>
+</body>
+</html>
